@@ -11,7 +11,7 @@ const main = $('#main');
 const KEY = 'lukas-englisch-v1';
 const DEF = { items: {}, xp: 0, days: [], stories: {}, set: { exam: '2026-12-14', rate: 0.85, tut: false, vsets: ['u2c', 'u2s1'] } };
 let st;
-try { st = Object.assign(structuredClone(DEF), JSON.parse(localStorage.getItem(KEY) || '{}')); st.set = Object.assign({}, DEF.set, st.set); } catch (e) { st = structuredClone(DEF); }
+try { st = Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(localStorage.getItem(KEY) || '{}')); st.set = Object.assign({}, DEF.set, st.set); } catch (e) { st = JSON.parse(JSON.stringify(DEF)); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
 
 // ---------------- Alle Aufgaben ----------------
@@ -392,7 +392,7 @@ const VIEWS = {
     $('#ex').onchange = e => { st.set.exam = e.target.value; save(); };
     $('#tut').onclick = () => tutorial(0);
     $('#home').onclick = () => tutorial(TUT.length - 2);
-    $('#reset').onclick = () => dialog('Fortschritt löschen?', 'Alle Punkte, XP und Geschichten werden gelöscht. Das kann man nicht rückgängig machen.', 'Ja, löschen', () => { const tut = st.set.tut; st = structuredClone(DEF); st.set.tut = tut; save(); render(); toast('Gelöscht'); });
+    $('#reset').onclick = () => dialog('Fortschritt löschen?', 'Alle Punkte, XP und Geschichten werden gelöscht. Das kann man nicht rückgängig machen.', 'Ja, löschen', () => { const tut = st.set.tut; st = JSON.parse(JSON.stringify(DEF)); st.set.tut = tut; save(); render(); toast('Gelöscht'); });
   }
 };
 
